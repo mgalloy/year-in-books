@@ -223,8 +223,9 @@ def display_timeline(fig, catalog, styles, left=0.1, width=0.8, bottom=0.25, hei
 
     ax = plt.Axes(fig, [left, bottom, width, height])
     ax.set_facecolor("#ffffff00")
-    ax.hist(finished, bins=365,
-            range=(datetime.date(year, 1, 1), datetime.date(year, 12, 31)))
+    start = datetime.date(year, 1, 1)
+    end = datetime.date(year + 1, 1, 1)
+    ax.hist(finished, bins=(end - start).days, range=(start, end))
 
     months = mdates.MonthLocator()  # every month
     days = mdates.WeekdayLocator(byweekday=mdates.MO)   # every Monday
